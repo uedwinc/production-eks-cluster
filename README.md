@@ -1,7 +1,7 @@
 # Setting up Secure Private EKS Cluster for Production
 
-- Planning your fully private EKS cluster
-- Creating your EKS cluster
+- Planning a fully private EKS cluster
+- Creating the EKS cluster
 - Deploying add-ons
 - Enabling the App Mesh sidecar injector
 - Kubernetes hardening guidance using kubescape

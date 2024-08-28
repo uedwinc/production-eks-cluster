@@ -1,4 +1,4 @@
-# Planning your fully private EKS cluster
+# Planning the fully private EKS cluster
 
 To setup an EKS cluster that can support a production workload, the following considerations need to be made, which will be covered in planning:
 
