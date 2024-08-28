@@ -1,0 +1,15 @@
+# Ignore Terraform's cached state and provider plugins
+.terraform/
+
+# Ignore Terraform state files
+terraform.tfstate*
+terraform.tfstate.backup
+
+# Ignore Terraform configuration variables
+terraform.tfvars
+
+# Ignore log files
+*.log
+
+# Ignore cache files
+*.cache
