@@ -18,7 +18,7 @@ data "aws_ami" "ubuntu" {
   owners = ["099720109477"] # Canonical
 }
 
-data "terraform_remote_state" "vpc" {
+data "terraform_remote_state" "network" {
   backend = "s3"
 
   config = {
@@ -31,7 +31,7 @@ data "terraform_remote_state" "vpc" {
 resource "aws_security_group" "allow-ssh-group" {
   name = "dso-eks-bastionSG"
   description = "Allow SSH access for bastion server"
-  vpc_id = data.terraform_remote_state.vpc.outputs.vpc_id
+  vpc_id = data.terraform_remote_state.network.outputs.vpc_id
 
   tags = {
     Name = "dso-eks-bastionSG"
