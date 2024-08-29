@@ -48,13 +48,13 @@ resource "aws_dynamodb_table" "terraform-locks" {
 	}
 }
 
-#terraform {
-#	backend "s3" {
-#		bucket = "dso-eks-state-store"
-#		key = "global/s3/terraform.tfstate"
-#		region = "us-east-2"
-#
-#		dynamodb_table = "dso-eks-state-lock"
-#		encrypt = true
-#	}
-#}
+terraform {
+	backend "s3" {
+		bucket = "dso-eks-state-store"
+		key = "global/s3/terraform.tfstate"
+		region = "us-east-2"
+
+		dynamodb_table = "dso-eks-state-lock"
+		encrypt = true
+	}
+}
