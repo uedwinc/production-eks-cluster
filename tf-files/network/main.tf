@@ -120,6 +120,15 @@ resource "aws_vpc_security_group_ingress_rule" "endpoints-rule" {
   referenced_security_group_id = aws_security_group.security-group-for-vpc-endpoints.id
 }
 
+resource "aws_vpc_security_group_ingress_rule" "ingress-subnets" {
+  security_group_id = aws_security_group.security-group-for-vpc-endpoints.id
+
+  cidr_ipv4   = "10.0.0.0/16"
+  from_port   = 0
+  ip_protocol = "-1"
+  to_port     = 0
+}
+
 resource "aws_vpc_endpoint" "ec2-vpc-endpoint" {
   vpc_id = aws_vpc.vpc.id
   service_name = "com.amazonaws.us-east-2.ec2"
