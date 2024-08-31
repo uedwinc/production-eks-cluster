@@ -105,3 +105,32 @@ resource "aws_eks_cluster" "eks-cluster" {
   depends_on = [aws_iam_role_policy_attachment.AmazonEKSClusterPolicy]
 }
 
+//Node Creation
+//-------------
+
+resource "aws_eks_node_group" "eks-node" {
+  cluster_name = aws_eks_cluster.eks-cluster.name
+  node_group_name = "dso-eks-node"
+  node_role_arn = aws_iam_role.worker-node-role.arn
+
+  subnet_ids = [
+    data.terraform_remote_state.network.outputs.subnet_1_id,
+    data.terraform_remote_state.network.outputs.subnet_2_id,
+    data.terraform_remote_state.network.outputs.subnet_3_id
+  ]
+
+  scaling_config {
+    desired_size = 3
+    max_size     = 5
+    min_size     = 3
+  }
+  # Instance type defaults to t3.medium
+
+  # Ensure that IAM Role permissions are created before and deleted after EKS Node Group handling.
+  # Otherwise, EKS will not be able to properly delete EC2 Instances and Elastic Network Interfaces.
+  depends_on = [
+    aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy,
+    aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryReadOnly,
+    aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy,
+  ]
+}
