@@ -48,7 +48,7 @@ resource "aws_security_group" "allow-ssh-group" {
   }
 }
 
-resource "aws_vpc_security_group_ingress_rule" "allow_ssh-rule" {
+resource "aws_vpc_security_group_ingress_rule" "allow-ssh-rule" {
   security_group_id = aws_security_group.allow-ssh-group.id
   cidr_ipv4         = ["MY-IP/16"]
   from_port         = 22
@@ -60,11 +60,11 @@ resource "aws_instance" "bastion" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = "t2.micro"
 
-  subnet_id = aws_subnet.public-subnet-1.id
+  subnet_id = data.terraform_remote_state.network.outputs.public_subnet_id
 
   associate_public_ip_address = true
 
-  vpc_security_group_ids = [aws_security_group.allow-ssh.id]
+  vpc_security_group_ids = [aws_security_group.allow-ssh-group.id]
 
   # This key pair was created on the console
   key_name = "dso-eks-servkey"
@@ -78,4 +78,14 @@ resource "aws_instance" "bastion" {
   tags = {
     Name = "dso-eks-bastion"
   }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "modify-controlplane-rule-to-allow-bastion" {
+  security_group_id = data.terraform_remote_state.network.outputs.security_group_id_control
+  cidr_ipv4         = [aws_instance.bastion.private_ip + "/16"]
+  from_port   = 443
+  ip_protocol = "tcp"
+  to_port     = 443
+
+  depends_on = [aws_instance.bastion]
 }
