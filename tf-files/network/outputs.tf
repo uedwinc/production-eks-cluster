@@ -18,6 +18,11 @@ output "subnet_3_id" {
   description = "Private subnet 3 ID"
 }
 
+output "public_subnet_id" {
+  value = aws_subnet.public-subnet-1.id
+  description = "Public subnet ID"
+}
+
 output "security_group_id_control" {
   value = aws_security_group.security-group-control-plane.id
   description = "Control plane security group ID"
