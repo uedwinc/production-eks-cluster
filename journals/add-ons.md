@@ -53,5 +53,17 @@ kubectl create -f recommended.yaml
 kubectl get pods -n kubernetes-dashboard
 ```
 
-> We need to keep repeating the `pull` , `tag` , and `push` steps every time we need to deploy anything on the EKS cluster.
+> We need to keep repeating the `pull`, `tag`, and `push` steps every time we need to deploy anything on the EKS cluster.
+
+## IAM roles for service accounts
+
+In the traditional way, when an application running on an EC2 instance needs access to AWS resources, we just create an instance profile (an IAM role for an EC2 instance) and attach the required permission to it. After that, we assign the instance profile to the EC2 instance, which results in providing the running application access to AWS resources. But the instance profile fails when we are running Pods on an EC2 instance.
+
+To assign pod-level permission, we can use the native AWS solution, `IRSA`. Other tools include `kube2iam` and `kiam`.
+
+IRSA allows Pods to be first-class citizens in IAM. Rather than intercepting the requests to the EC2 metadata API to perform a call to the STS API to retrieve temporary credentials, changes were made in the AWS identity APIs to recognize Kubernetes Pods. By combining an OIDC identity provider and Kubernetes service account annotations, you can now use IAM roles at the Pod level.
+
+To enable IRSA on the EKS cluster, we will need to retrieve the OIDC provider URL of the EKS cluster and use it to create OIDC for the cluster
+
+We will verify IRSA is working in the next subsection by implementing `Cluster Autoscaler`, which uses AWS EC2 Auto Scaling API permission tied to a service account.
 
