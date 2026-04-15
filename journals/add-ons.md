@@ -67,3 +67,9 @@ To enable IRSA on the EKS cluster, we will need to retrieve the OIDC provider UR
 
 We will verify IRSA is working in the next subsection by implementing `Cluster Autoscaler`, which uses AWS EC2 Auto Scaling API permission tied to a service account.
 
+## Cluster Autoscaler
+
+Cluster Autoscaler on AWS EKS scales worker nodes within any specified autoscaling group. It is deployed as the deployment type in EKS.
+
+To deploy Cluster Autoscaler in AWS EKS, perform the following steps:
+
